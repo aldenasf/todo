@@ -6,6 +6,16 @@
     <title>Document</title>
 </head>
 <body>
+    {{-- this is a comment --}}
+    {{--
+        it is also
+        a multi line
+        comment
+    --}}
+    <!-- this is also a comment -->
+    <!--
+        this is also a comment
+    -->
     <p>Hello from view!</p>
 </body>
 </html>
