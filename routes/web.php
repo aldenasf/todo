@@ -19,3 +19,7 @@ Route::prefix("todo")->group(function () {
         return "GET " . $id;
     });
 });
+
+Route::fallback(function () {
+    return "404 NOT FOUND";
+});
