@@ -14,12 +14,14 @@ Route::view("hello", 'hello');
 
 Route::prefix("todo")->group(function () {
     Route::get("/", function () {
-        return "Hello from todo";
+        return view('todo.index');
     });
 
     // use {id?} for optional
+    // can also be written as:
+    // Route::view("/{id}", 'todo.detail');
     Route::get("/{id}", function ($id) {
-        return "GET " . $id;
+        return view('todo.detail', ['id' => $id]);
     });
 });
 
