@@ -15,6 +15,7 @@ Route::prefix("todo")->group(function () {
         return "Hello from todo";
     });
 
+    // use {id?} for optional
     Route::get("/{id}", function ($id) {
         return "GET " . $id;
     });
