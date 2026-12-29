@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TodoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,16 +14,12 @@ Route::get('/', function () {
 Route::view("hello", 'hello');
 
 Route::prefix("todo")->group(function () {
-    Route::get("/", function () {
-        return view('todo.index');
-    });
+    Route::get("/", [TodoController::class, 'index']);
 
     // use {id?} for optional
     // can also be written as:
     // Route::view("/{id}", 'todo.detail');
-    Route::get("/{id}", function ($id) {
-        return view('todo.detail', ['id' => $id]);
-    });
+    Route::get("/{id}", [TodoController::class, 'detail']);
 });
 
 Route::fallback(function () {
