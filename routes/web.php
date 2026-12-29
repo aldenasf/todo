@@ -13,13 +13,13 @@ Route::get('/', function () {
 
 Route::view("hello", 'hello');
 
-Route::prefix("todo")->group(function () {
-    Route::get("/", [TodoController::class, 'index']);
+Route::controller(TodoController::class)->prefix("todo")->group(function () {
+    Route::get("/", 'index');
 
     // use {id?} for optional
     // can also be written as:
     // Route::view("/{id}", 'todo.detail');
-    Route::get("/{id}", [TodoController::class, 'detail']);
+    Route::get("/{id}", 'detail');
 });
 
 Route::fallback(function () {
