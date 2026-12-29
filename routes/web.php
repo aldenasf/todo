@@ -9,3 +9,9 @@ Route::get('/', function () {
 Route::get("/hello", function () {
     return "Hello from route";
 });
+
+Route::prefix("todo")->group(function () {
+    Route::get("/", function () {
+        return "Hello from todo";
+    });
+});
