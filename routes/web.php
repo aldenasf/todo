@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ExampleInokableController;
 use App\Http\Controllers\TodoController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,8 @@ Route::controller(TodoController::class)->prefix("todo")->group(function () {
     // Route::view("/{id}", 'todo.detail');
     Route::get("/{id}", 'detail');
 });
+
+Route::get("/asdasd", ExampleInokableController::class);
 
 Route::fallback(function () {
     return "404 NOT FOUND";
