@@ -31,6 +31,8 @@
 
     <p>Hello from view!</p>
 
+    <p>{{ $test }}</p>
+
     @php
         echo "Hello from @php";
     @endphp
