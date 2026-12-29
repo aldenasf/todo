@@ -7,7 +7,7 @@ Route::get('/', function () {
 });
 
 Route::get("/hello", function () {
-    return "Hello from route";
+    return view("hello");
 });
 
 Route::prefix("todo")->group(function () {
