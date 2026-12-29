@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ExampleInokableController;
-use App\Http\Controllers\TodoRoutesController;
+use App\Http\Controllers\TodoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,7 +14,7 @@ Route::get('/', function () {
 
 Route::view("hello", 'hello');
 
-Route::controller(TodoRoutesController::class)->prefix("todo")->group(function () {
+Route::controller(TodoController::class)->prefix("todo")->group(function () {
     Route::get("/", 'index');
 
     // use {id?} for optional

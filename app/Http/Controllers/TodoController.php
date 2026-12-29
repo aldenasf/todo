@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Todo;
 use Illuminate\Http\Request;
 
-class TodoRoutesController extends Controller
+class TodoController extends Controller
 {
     protected $name;
 
@@ -20,10 +21,12 @@ class TodoRoutesController extends Controller
 
     public function index()
     {
-        $x = $this->foo();
-        echo $x;
-        echo $this->name;
-        return view('todo.index');
+        // $x = $this->foo();
+        // echo $x;
+        // echo $this->name;
+        // return view('todo.index');
+
+        return Todo::all();
     }
 
     public function detail($id)
