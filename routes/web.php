@@ -6,9 +6,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get("/hello", function () {
-    return view("hello");
-});
+// Route::get("/hello", function () {
+//     return view("hello");
+// });
+
+Route::view("hello", 'hello');
 
 Route::prefix("todo")->group(function () {
     Route::get("/", function () {
