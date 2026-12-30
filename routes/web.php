@@ -16,11 +16,8 @@ Route::view("hello", 'hello');
 
 Route::controller(TodoController::class)->prefix("todo")->group(function () {
     Route::get("/", 'index');
-
-    // use {id?} for optional
-    // can also be written as:
-    // Route::view("/{id}", 'todo.detail');
-    Route::get("/{id}", 'detail');
+    Route::get("/add", 'add');
+    Route::get("/{id}", 'show');
 });
 
 Route::get("/asdasd", ExampleInokableController::class);

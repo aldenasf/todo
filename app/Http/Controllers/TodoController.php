@@ -33,4 +33,25 @@ class TodoController extends Controller
     {
         return view('todo.detail', ['id' => $id]);
     }
+
+    public function add()
+    {
+        $item = new Todo();
+        $item->title = "Test";
+        $item->description = "This is a test item";
+        $item->status = "in_progress";
+        $item->save();
+    }
+
+    public function show($id)
+    {
+        $item = Todo::findOrFail($id);
+
+        return $item;
+    }
+
+    public function update($id)
+    {
+        $item = Todo::findOrFail($id);
+    }
 }
