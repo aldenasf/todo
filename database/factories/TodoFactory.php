@@ -19,7 +19,7 @@ class TodoFactory extends Factory
     {
         return [
             'title' => $this->faker->text(16),
-            'description' => $this->faker->text(100),
+            'description' => $this->faker->text(200),
             'status' => $this->faker->randomElement(["todo", "in_progress", "done"])
         ];
     }

@@ -9,7 +9,7 @@
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-full flex-col">
+<body class="flex min-h-full flex-col bg-gray-800 text-white">
     <header>
         <x-navbar />
     </header>

@@ -13,6 +13,11 @@ class TodoController extends Controller
         return view('todo.index', ['todos' => $todos]);
     }
 
+    public function create(Request $request)
+    {
+        return view('todo.create', ['status' => $request->query('status')]);
+    }
+
     public function add(Request $request)
     {
         $item = new Todo();
@@ -32,5 +37,22 @@ class TodoController extends Controller
         Todo::destroy($id);
 
         return back();
+    }
+
+    public function edit($id)
+    {
+        $item = Todo::where('id', $id)->first();
+        return view('todo.edit', ['todo' => $item]);
+    }
+
+    public function update(Request $request)
+    {
+        $item = Todo::where('id', $request->id)->first();
+        $item->title = $request->title;
+        $item->description = $request->description;
+        $item->status = $request->status;
+        $item->save();
+
+        return redirect('/');
     }
 }

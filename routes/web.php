@@ -9,9 +9,11 @@ use Illuminate\Support\Facades\Route;
 
 // Route::prefix("todo")->group(function () {
 Route::get("/", [TodoController::class, 'index']);
-Route::view("/create", 'todo.create');
+Route::get("/create", [TodoController::class, 'create']);
 Route::post("/add", [TodoController::class, 'add']);
 Route::delete("/delete/{id}", [TodoController::class, 'delete']);
+Route::get("/edit/{id}", [TodoController::class, 'edit']);
+Route::put("/edit/{id}", [TodoController::class, 'update']);
 // });
 
 Route::fallback(function () {
