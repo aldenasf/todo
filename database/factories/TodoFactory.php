@@ -18,8 +18,8 @@ class TodoFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->text(255),
-            'description' => $this->faker->text(512),
+            'title' => $this->faker->text(16),
+            'description' => $this->faker->text(100),
             'status' => $this->faker->randomElement(["todo", "in_progress", "done"])
         ];
     }
