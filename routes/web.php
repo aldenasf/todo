@@ -7,8 +7,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::controller(TodoController::class)->prefix("todo")->group(function () {
-    Route::get("/create", 'create');
+Route::prefix("todo")->group(function () {
+    Route::view("/create", 'todo.create');
+    Route::post("/add", [TodoController::class, 'add']);
 });
 
 Route::fallback(function () {

@@ -23,6 +23,6 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        Todo::factory(100)->create();
+        Todo::factory(10)->create();
     }
 }
