@@ -11,6 +11,7 @@ Route::prefix("todo")->group(function () {
     Route::get("/", [TodoController::class, 'index']);
     Route::view("/create", 'todo.create');
     Route::post("/add", [TodoController::class, 'add']);
+    Route::delete("/delete/{id}", [TodoController::class, 'delete']);
 });
 
 Route::fallback(function () {

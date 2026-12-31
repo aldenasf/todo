@@ -23,4 +23,14 @@ class TodoController extends Controller
 
         return back(201);
     }
+
+    public function delete($id)
+    {
+        // $item = Todo::where('id', $id)->first();
+        // $item->delete();
+
+        Todo::destroy($id);
+
+        return back();
+    }
 }
