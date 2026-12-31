@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 
 class TodoController extends Controller
 {
+    public function index()
+    {
+        $todos = Todo::all();
+        return view('todo.index', ['todos' => $todos]);
+    }
+
     public function add(Request $request)
     {
         $item = new Todo();
